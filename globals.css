@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #10172a;
+  --color-ink-soft: #1a2340;
+  --color-paper: #faf8f3;
+  --color-paper-dim: #f1ede3;
+  --color-teal: #0e9f8e;
+  --color-teal-deep: #0b7d70;
+  --color-amber: #f2a33d;
+  --color-slate: #5b6478;
+  --color-line: #e4ded0;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-paper: var(--color-paper);
+  --color-paper-dim: var(--color-paper-dim);
+  --color-teal: var(--color-teal);
+  --color-teal-deep: var(--color-teal-deep);
+  --color-amber: var(--color-amber);
+  --color-slate: var(--color-slate);
+  --color-line: var(--color-line);
+  --font-display: "Space Grotesk", "Avenir Next", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-tool {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--color-teal);
+  color: var(--color-paper);
+}
+
+.bg-ink-texture {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(14, 159, 142, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(242, 163, 61, 0.08), transparent 35%);
+}
+
+.grid-fade-mask {
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
